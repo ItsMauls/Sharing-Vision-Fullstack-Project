@@ -8,10 +8,11 @@ import { CreateArticleRequest } from '@/types/article';
 interface ArticleFormProps {
   initialData?: Partial<CreateArticleRequest>;
   onSubmit: (data: CreateArticleRequest, status: 'publish' | 'draft') => void;
+  onCancel?: () => void;
   loading?: boolean;
 }
 
-export function ArticleForm({ initialData, onSubmit, loading }: ArticleFormProps) {
+export function ArticleForm({ initialData, onSubmit, onCancel, loading }: ArticleFormProps) {
   const [formData, setFormData] = useState<CreateArticleRequest>({
     title: initialData?.title || '',
     content: initialData?.content || '',
@@ -109,6 +110,16 @@ export function ArticleForm({ initialData, onSubmit, loading }: ArticleFormProps
       </div>
 
       <div className="flex gap-4">
+        {onCancel && (
+          <Button
+            onClick={onCancel}
+            variant="outline"
+            disabled={loading}
+            type="button"
+          >
+            Cancel
+          </Button>
+        )}
         <Button
           onClick={() => handleSubmit('draft')}
           variant="outline"

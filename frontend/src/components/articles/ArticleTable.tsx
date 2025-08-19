@@ -1,6 +1,6 @@
 import { Article } from '@/types/article';
 import { Button } from '@/components/ui/button';
-import { Edit, Trash2 } from 'lucide-react';
+import { Edit, Trash2, Eye } from 'lucide-react';
 import Link from 'next/link';
 
 interface ArticleTableProps {
@@ -34,8 +34,13 @@ export function ArticleTable({ articles, onTrash }: ArticleTableProps) {
                 <td className="border border-gray-300 px-4 py-2">{article.category}</td>
                 <td className="border border-gray-300 px-4 py-2">
                   <div className="flex gap-2">
+                    <Link href={`/dashboard/preview/${article.id}`}>
+                      <Button variant="outline" size="sm" title="Preview">
+                        <Eye className="h-4 w-4" />
+                      </Button>
+                    </Link>
                     <Link href={`/dashboard/edit/${article.id}`}>
-                      <Button variant="outline" size="sm">
+                      <Button variant="outline" size="sm" title="Edit">
                         <Edit className="h-4 w-4" />
                       </Button>
                     </Link>
@@ -43,6 +48,7 @@ export function ArticleTable({ articles, onTrash }: ArticleTableProps) {
                       variant="outline"
                       size="sm"
                       onClick={() => onTrash(article.id)}
+                      title="Delete"
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>

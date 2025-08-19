@@ -26,6 +26,10 @@ export default function AddArticlePage() {
     }
   };
 
+  const handleCancel = () => {
+    router.back();
+  };
+
   return (
     <DashboardLayout>
       <div className="space-y-6">
@@ -37,7 +41,7 @@ export default function AddArticlePage() {
         </div>
 
         <div className="bg-white shadow rounded-lg p-6">
-          <ArticleForm onSubmit={handleSubmit} loading={loading} />
+          <ArticleForm onSubmit={handleSubmit} onCancel={handleCancel} loading={loading} />
         </div>
       </div>
     </DashboardLayout>

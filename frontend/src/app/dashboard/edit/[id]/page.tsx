@@ -49,6 +49,10 @@ export default function EditArticlePage() {
     }
   };
 
+  const handleCancel = () => {
+    router.back();
+  };
+
   if (loading) {
     return (
       <DashboardLayout>
@@ -88,6 +92,7 @@ export default function EditArticlePage() {
               status: article.status,
             }}
             onSubmit={handleSubmit}
+            onCancel={handleCancel}
             loading={saving}
           />
         </div>
